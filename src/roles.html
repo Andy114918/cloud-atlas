@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud roles | Cloud Atlas</title>
+<style>
+/*SHARED_CSS*/
+main{max-width:1080px;margin:0 auto;padding:48px 24px 90px}
+h1{font:650 clamp(32px,5vw,54px)/1.04 var(--font-display);letter-spacing:-.03em;margin:0;max-width:16ch}
+.lede{font-size:17px;color:var(--ink-2);max-width:62ch;margin:16px 0 0}
+h2{font:650 20px/1.2 var(--font-display);margin:44px 0 12px;display:flex;align-items:center;gap:10px}
+h2 i{width:12px;height:12px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+a.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+a.card:hover{border-color:var(--ink-3)}
+a.card h3{font:650 17px/1.25 var(--font-display);margin:0}
+a.card p{font-size:14px;color:var(--ink-2);margin:6px 0 10px}
+a.card .k{font-size:12.5px;color:var(--ink-3)}
+.rmap{margin-top:36px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
+.rmap h2{margin:0 0 4px}
+.rmap>p{color:var(--ink-2);margin:0 0 18px;max-width:72ch}
+.band{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--rule)}
+.band h3{font:650 15px/1.25 var(--font-display);margin:0;display:flex;gap:8px;align-items:center}
+.band h3 i{width:10px;height:10px;border-radius:3px;flex:none}
+.band .bw{font-size:13px;color:var(--ink-2);margin:4px 0 0}
+.nodes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nodes a{text-decoration:none;border:1.5px solid var(--bc);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;background:var(--paper)}
+.nodes a:hover{background:var(--bc);color:#fff}
+.nodes .ar{color:var(--ink-3);font-size:16px}
+.nodes .note{font-size:12.5px;color:var(--ink-3);width:100%;margin-top:2px}
+@media (max-width:720px){.band{grid-template-columns:1fr;gap:8px}}
+</style>
+</head>
+<body>
+<!--NAV-->
+<main>
+  <h1>Learn the cloud by the job you want.</h1>
+  <p class="lede">Each role page shows the services and features that job uses on Google Cloud, AWS and Azure, with examples, a learning order, self-training exercises, small projects and interview questions. Not sure where to start? Begin with the Beginner page.</p>
+  <section class="rmap" aria-labelledby="rmap-h">
+    <h2 id="rmap-h" style="font:650 22px/1.2 var(--font-display)">How the roles fit together</h2>
+    <p>A company's cloud work happens in layers. Products are built on top, data flows through the middle, and the platform underneath keeps everything running. Security and cost run across all of it. Click any role to see what it does.</p>
+    <div id="bands"></div>
+  </section>
+  <h2 style="font:650 22px/1.2 var(--font-display);margin:44px 0 0;display:block">All roles</h2>
+  <div id="list"></div>
+</main>
+<script>
+var ROLES=/*ALLROLES*/;
+(function(){function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var BANDS=[
+ {n:"Start here",c:"#84cc16",w:"New to the cloud? Learn the shared basics first.",r:[["beginner"]]},
+ {n:"Plan and design",c:"#3b82f6",w:"Decide what to build and how, before anyone builds it.",r:[["cloud-architect","solutions-architect"]]},
+ {n:"Build products",c:"#06b6d4",w:"Create the apps and AI features customers use.",r:[["frontend-mobile-developer","backend-developer","ai-engineer"]],note:"Frontend calls the backend; the backend and AI features call databases, models and data."},
+ {n:"Data and insight",c:"#10b981",w:"Turn the data products create into decisions and predictions.",r:[["data-engineer"],["data-analyst","data-scientist"],["ml-engineer"]],note:"Data flows left to right: engineers prepare it, analysts and scientists use it, ML engineers put models into production."},
+ {n:"Run the platform",c:"#f97316",w:"Keep the infrastructure underneath fast, reliable and easy to use.",r:[["cloud-engineer","network-engineer","database-engineer","devops-sre","platform-engineer"]]},
+ {n:"Across everything",c:"#dc2626",w:"Keep every layer secure and every dollar well spent.",r:[["security-engineer","finops-analyst"]]}];
+var NM={};ROLES.forEach(function(r){NM[r.id]=r.name});
+document.getElementById("bands").innerHTML=BANDS.map(function(b){
+  return '<div class="band" style="--bc:'+b.c+'"><div><h3><i style="background:'+b.c+'"></i>'+b.n+'</h3><p class="bw">'+b.w+'</p></div><div class="nodes">'+
+    b.r.map(function(g){return g.map(function(id){return '<a href="role-'+id+'.html">'+esc(NM[id]||id)+"</a>"}).join("")}).join('<span class="ar" aria-hidden="true">→</span>')+
+    (b.note?'<span class="note">'+b.note+"</span>":"")+"</div></div>"}).join("");
+var groups=[];ROLES.forEach(function(r){var g=groups.filter(function(x){return x.name===r.group})[0];if(!g){g={name:r.group,color:r.color,roles:[]};groups.push(g)}g.roles.push(r)});
+document.getElementById("list").innerHTML=groups.map(function(g){return '<h2><i style="background:'+g.color+'"></i>'+esc(g.name)+'</h2><div class="grid">'+g.roles.map(function(r){
+  return '<a class="card" href="role-'+r.id+'.html"><h3>'+esc(r.name)+"</h3><p>"+esc(r.summary)+'</p><span class="k">'+r.n+" services across 3 clouds, "+r.q+" interview questions</span></a>"}).join("")+"</div>"}).join("");
+})();
+</script>
+</body>
+</html>

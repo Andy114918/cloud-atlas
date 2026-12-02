@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Google Cloud, AWS and Azure | Cloud Atlas</title>
+<style>
+/*SHARED_CSS*/
+main{max-width:1240px;margin:0 auto;padding:36px 24px 90px}
+h1{font:650 clamp(28px,4vw,42px)/1.08 var(--font-display);letter-spacing:-.02em;margin:0}
+.lede{color:var(--ink-2);max-width:66ch;margin:10px 0 0}
+.controls{position:sticky;top:0;z-index:5;background:var(--paper);padding:16px 0 10px;margin-top:14px}
+.controls input{width:min(460px,100%);height:42px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:10px;padding:0 14px;font:15px var(--font)}
+.controls input:focus{outline:none;border-color:var(--focus)}
+.groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.groups button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:13px var(--font);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.groups button i{width:8px;height:8px;border-radius:50%}
+.groups button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.head,.row{display:grid;grid-template-columns:minmax(170px,1.1fr) 1fr 1fr 1fr;gap:0}
+.head{margin-top:12px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:600;color:var(--ink-2)}
+.head div{padding:8px 12px;display:flex;align-items:center;gap:8px}
+.head i{width:10px;height:10px;border-radius:50%}
+h2.grp{font:650 20px/1.2 var(--font-display);margin:28px 0 0;padding:0 0 8px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:center}
+h2.grp i{width:12px;height:12px;border-radius:3px}
+.item{border-bottom:1px solid var(--rule)}
+.item.open{background:var(--surface)}
+.row>div{padding:12px}
+.cap{font-weight:600;font-size:15px}
+.cap button{all:unset;cursor:pointer;display:block}
+.cap button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.cap .tog{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.cell a{display:block;text-decoration:none;font-size:14px;padding:2px 0}
+.cell a:hover{text-decoration:underline}
+.cell .none{color:var(--ink-3);font-size:13px}
+.note{grid-column:1/-1;padding:0 12px 12px!important;font-size:13.5px;color:var(--ink-2);max-width:110ch}
+.detail{display:none;grid-template-columns:minmax(170px,1.1fr) 1fr 1fr 1fr;padding-bottom:14px}
+.item.open .detail{display:grid}
+.detail>div{padding:4px 12px}
+.svc{margin-bottom:12px}
+.svc h4{font:600 14px/1.3 var(--font);margin:0 0 3px}
+.svc h4 a{text-decoration:none}
+.svc p{margin:0 0 6px;font-size:13px;color:var(--ink-2)}
+.svc ul{margin:0;padding-left:16px;font-size:12.8px}
+.svc li{margin:3px 0}
+.svc li b{font-weight:600}
+.lbl{font-size:12.5px;color:var(--ink-3)}
+.empty{padding:30px 0;color:var(--ink-2)}
+.foot{font-size:12px;color:var(--ink-3);margin-top:28px}
+@media (max-width:820px){
+  .head{display:none}
+  .row,.detail{grid-template-columns:1fr}
+  .cell::before{content:attr(data-cloud);display:block;font-size:12px;color:var(--ink-3)}
+  .detail>div:first-child{display:none}
+  .detail>div::before{content:attr(data-cloud);display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px}
+  .controls{position:static}
+}
+</style>
+</head>
+<body>
+<!--NAV-->
+<main>
+  <h1>Google Cloud vs AWS vs Azure</h1>
+  <p class="lede">Each row is one job you might need done, with the service each cloud offers for it and the key differences. Open a row to compare the services' features side by side, or click a service to open it on its map.</p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search a capability or service, like “queue” or “Lambda”" aria-label="Search comparisons">
+    <div class="groups" id="groups" role="group" aria-label="Filter by area"></div>
+  <div class="head" aria-hidden="true"><div>Capability</div><div><i style="background:#3b82f6"></i>Google Cloud</div><div><i style="background:#f59e0b"></i>AWS</div><div><i style="background:#0ea5e9"></i>Azure</div></div>
+  </div>
+  <div id="list"></div>
+  <p class="foot">Service names and features come from each provider's current documentation, checked November 2026. "No direct equivalent" means there is no first-party service doing the same job; partners or open-source tools usually fill the gap.</p>
+</main>
+<script>
+var GROUPS=[],ROWS=[],cur=null;
+function G(n,c){cur={name:n,color:c};GROUPS.push(cur)}
+function R(cap,g,a,z,note){ROWS.push({cap:cap,group:cur,ids:{gcp:g,aws:a,azure:z},note:note})}
+/*COMPARE*/
+var SVC=/*SVC*/;
+</script>
+<script>
+(function(){
+function slug(s){return s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var CL=[["gcp","Google Cloud"],["aws","AWS"],["azure","Azure"]];
+ROWS.forEach(function(r){r.id=slug(r.cap);r.text=(r.cap+" "+r.note+" "+CL.map(function(c){return r.ids[c[0]].map(function(i){var s=SVC[c[0]][i];return s?s.n+" "+(s.a||""):""}).join(" ")}).join(" ")).toLowerCase()});
+var active=null,q=document.getElementById("q");
+function cell(r,c){var ids=r.ids[c[0]];
+  return '<div class="cell" data-cloud="'+c[1]+'">'+(ids.length?ids.map(function(i){var s=SVC[c[0]][i];return s?'<a href="'+esc(PAGES[c[0]][i])+'">'+esc(s.n)+"</a>":""}).join(""):'<span class="none">No direct equivalent</span>')+"</div>"}
+function detail(r,c){var ids=r.ids[c[0]];
+  return '<div data-cloud="'+c[1]+'">'+(ids.length?ids.map(function(i){var s=SVC[c[0]][i];if(!s)return"";
+    return '<div class="svc"><h4><a href="'+c[0]+'.html#'+esc(i)+'">'+esc(s.n)+"</a></h4><p>"+esc(s.d)+"</p><ul>"+s.f.map(function(f){return "<li><b>"+esc(f[0])+":</b> "+esc(f[1])+"</li>"}).join("")+"</ul></div>"}).join(""):'<span class="lbl">No direct equivalent.</span>')+"</div>"}
+function render(){
+  var term=q.value.trim().toLowerCase(),h="",n=0;
+  GROUPS.forEach(function(g){
+    if(active&&active!==g)return;
+    var rows=ROWS.filter(function(r){return r.group===g&&(!term||term.split(/\s+/).every(function(w){return r.text.indexOf(w)>=0}))});
+    if(!rows.length)return;
+    h+='<h2 class="grp"><i style="background:'+g.color+'"></i>'+esc(g.name)+"</h2>";
+    rows.forEach(function(r){n++;
+      h+='<div class="item" id="'+r.id+'"><div class="row"><div class="cap"><button aria-expanded="false" data-id="'+r.id+'">'+esc(r.cap)+'<span class="tog">Compare features</span></button><a class="tog" href="compare/'+r.id+'.html">Reference page</a></div>'+CL.map(function(c){return cell(r,c)}).join("")+'<div class="note">'+esc(r.note)+'</div></div><div class="detail"><div class="lbl">Features</div>'+CL.map(function(c){return detail(r,c)}).join("")+"</div></div>";
+    });
+  });
+  document.getElementById("list").innerHTML=h||'<div class="empty">Nothing matches “'+esc(q.value)+'”. Try a shorter word, or a service name from any cloud.</div>';
+}
+function toggle(id,force){var el=document.getElementById(id);if(!el)return;var open=force!=null?force:!el.classList.contains("open");el.classList.toggle("open",open);
+  var b=el.querySelector(".cap button");b.setAttribute("aria-expanded",open);b.querySelector(".tog").textContent=open?"Hide features":"Compare features"}
+document.getElementById("groups").innerHTML='<button aria-pressed="true" data-g="">All</button>'+GROUPS.map(function(g,i){return '<button aria-pressed="false" data-g="'+i+'"><i style="background:'+g.color+'"></i>'+esc(g.name)+"</button>"}).join("");
+document.getElementById("groups").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;active=b.dataset.g===""?null:GROUPS[+b.dataset.g];
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()});
+document.getElementById("list").addEventListener("click",function(e){var b=e.target.closest(".cap button");if(b)toggle(b.dataset.id)});
+q.addEventListener("input",render);
+function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;if(!document.getElementById(h)){q.value="";active=null;render()}
+  toggle(h,true);var el=document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView({block:"start"});window.scrollBy(0,-(document.querySelector('.controls').offsetHeight+10))},30)}
+render();fromHash();window.addEventListener("hashchange",fromHash);
+})();
+</script>
+</body>
+</html>

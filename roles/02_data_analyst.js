@@ -1,0 +1,142 @@
+ROLE({id:"data-analyst",name:"Data Analyst / BI Developer",group:"Data & AI",color:"#10b981",
+summary:"Turns data into answers: writes SQL, builds trusted metrics and dashboards, and explains what the numbers mean so the business can act.",
+tasks:["Write SQL to answer business questions","Define metrics and semantic models","Build and maintain dashboards and reports","Find trends, anomalies and root causes","Present findings to stakeholders"],
+skills:["SQL","Excel / Sheets","Data visualization","Statistics basics","Business KPIs","DAX or LookML","Storytelling"],
+svc:{
+gcp:[
+["analytics--bigquery","serverless-sql bi-engine data-sharing-analytics-hub","Query sales tables with window functions to compare this month's revenue against the same month last year."],
+["analytics--gemini-in-bigquery","sql-generation data-insights data-canvas","Ask in plain English for 'top 10 products by margin last quarter' and review the generated SQL before running it."],
+["analytics--looker","lookml-semantic-layer dashboards-and-exploration scheduling-and-alerts","Define revenue and active customers once in LookML so every dashboard shows the same numbers."],
+["analytics--data-studio","drag-and-drop-reports sharing","Build a quick marketing report from Google Ads and BigQuery and share the link with the team."],
+["analytics--knowledge-catalog","catalog-search business-glossary","Find the official 'orders' table and read the glossary definition of 'churned customer' before analyzing."],
+["ai--colab-enterprise","bigquery-integration gemini-code-help","Pull query results into pandas for a quick statistical test or chart that SQL can't do easily."]],
+aws:[
+["analytics--amazon-quick","quick-sight quick-research","Build interactive dashboards on Redshift data and use Quick Research to summarize what changed."],
+["analytics--amazon-redshift","provisioned-and-serverless data-sharing","Query the sales warehouse with SQL in Query Editor and share datasets with another team."],
+["analytics--amazon-athena","sql-on-s3","Query raw CSV or Parquet files in S3 for a one-off analysis without loading them."],
+["analytics--amazon-datazone","business-data-catalog subscription-workflows","Search the catalog for customer data and request access through a subscription."],
+["ai--amazon-sagemaker-unified-studio","unified-studio","Use notebooks next to SQL for deeper analysis in one workspace."]],
+azure:[
+["analytics--power-bi","reports-and-dashboards semantic-models copilot-in-power-bi","Build a semantic model with DAX measures for revenue and margin, then interactive reports for each region."],
+["analytics--microsoft-fabric","lakehouse-and-warehouse copilot-and-data-agents","Query Fabric warehouse tables with T-SQL and ask a data agent questions about sales."],
+["databases--azure-sql-database","intelligent-performance","Query operational data in Azure SQL for small, fast reports."],
+["analytics--microsoft-purview","unified-catalog","Find certified datasets and their owners before building a report."],
+["analytics--azure-data-explorer","kql-queries","Analyze website telemetry quickly with KQL."]]
+},
+learn:[
+["SQL from basic to advanced","SELECT, JOIN, GROUP BY, then window functions, CTEs and date logic."],
+["Metrics and business context","Learn how KPIs like revenue, retention, conversion and churn are defined and where they mislead."],
+["One BI tool deeply","Power BI (DAX), Looker (LookML) or Quick Sight. Learn modeling, not just charts."],
+["The cloud warehouse","How BigQuery, Redshift or Fabric store and bill for data, and how to write cheap queries."],
+["Statistics for analysts","Averages vs. medians, distributions, correlation vs. causation, A/B test basics."],
+["Storytelling","Lead with the answer, show one chart per point, and say what to do next."]],
+train:[
+["Answer five questions with SQL","Using a public sales or taxi dataset: monthly totals, top 10s, month-over-month growth, a running total and a cohort."],
+["Build one metric definition","Define 'active customer' in a semantic layer and use it in two different charts."],
+["Make a one-page dashboard","Pick 4 KPIs, add filters for date and region, and remove anything that doesn't support a decision."],
+["Explain an anomaly","Find a spike or drop in data and write three sentences explaining the likely cause."],
+["Use AI assistance carefully","Generate SQL with the cloud's AI assistant and check the result against your own query."]],
+proj:[
+["Sales performance dashboard","Beginner","A dashboard showing revenue, orders, average order value and top products by region and month.",
+["Load a sample sales dataset into the warehouse.","Write SQL views for each KPI.","Model the data in your BI tool.","Build the dashboard with date and region filters.","Write a short summary of three insights."],
+{gcp:["analytics--bigquery","analytics--looker"],aws:["analytics--amazon-redshift","analytics--amazon-quick"],azure:["analytics--microsoft-fabric","analytics--power-bi"]}],
+["Customer retention cohort analysis","Intermediate","Show what share of customers return each month after their first purchase.",
+["Find each customer's first order month.","Count active customers per month since first order.","Calculate retention percentages.","Show as a cohort heatmap.","Recommend one action based on the drop-off."],
+{gcp:["analytics--bigquery","analytics--data-studio"],aws:["analytics--amazon-athena","analytics--amazon-quick"],azure:["analytics--microsoft-fabric","analytics--power-bi"]}],
+["Self-service metrics layer","Advanced","A governed model so business users can explore data without writing SQL and still get consistent numbers.",
+["List the 10 most-used metrics and agree on definitions.","Build them in the semantic layer.","Add row-level security by region.","Publish with documentation in the catalog.","Schedule a weekly email of key metrics."],
+{gcp:["analytics--looker","analytics--knowledge-catalog"],aws:["analytics--amazon-quick","analytics--amazon-datazone"],azure:["analytics--power-bi","analytics--microsoft-purview"]}]
+],
+iq:[
+["What's the difference between WHERE and HAVING?","WHERE filters rows before grouping; HAVING filters groups after aggregation, so it can use aggregate functions like SUM or COUNT."],
+["Explain window functions with an example.","They calculate across related rows without collapsing them. For example SUM(revenue) OVER (PARTITION BY region ORDER BY month) gives a running total per region while keeping every row."],
+["INNER vs LEFT JOIN, and a common LEFT JOIN mistake?","INNER keeps only matching rows; LEFT keeps all rows from the left table. A common mistake is filtering the right table in WHERE, which silently turns it back into an inner join; put that filter in the ON clause instead."],
+["How do you check a dashboard number is correct?","Reconcile against a trusted source (finance report, source system), test edge cases, check filters and time zones, and verify the metric definition matches what stakeholders mean."],
+["Mean vs. median: when does it matter?","When data is skewed. A few very large orders inflate the mean; the median shows a typical order. Report both for things like order value or salary."],
+["What makes a good dashboard?","It answers specific questions for a specific audience, shows few KPIs with clear definitions, uses the right chart for each comparison, loads fast, and makes the next action obvious."],
+["Correlation vs. causation?","Correlation means two things move together; causation means one causes the other. Proving causation needs experiments (A/B tests) or careful methods that rule out confounders."],
+["How do you handle a stakeholder asking for 'all the data'?","Ask what decision they need to make and which question matters most, then deliver the smallest view that answers it, with the option to drill down."]],
+iqc:{
+gcp:[["What's the difference between Looker and Data Studio?","Looker is enterprise BI with a governed LookML semantic layer, permissions and embedding. Data Studio (formerly Looker Studio) is a free, self-service report builder for quick dashboards."],
+["How can you make BigQuery dashboards fast and cheap?","Use partitioned and clustered tables, pre-aggregated tables or materialized views, and BI Engine for in-memory acceleration."],
+["What is Gemini in BigQuery useful for?","Generating and explaining SQL, suggesting data insights, and visual analysis with data canvas. Always review generated SQL."]],
+aws:[["What is Amazon Quick and how does it relate to QuickSight?","QuickSight was renamed Amazon Quick Suite in 2025, then Amazon Quick. Its BI part continues as Quick Sight, alongside AI research, flows and knowledge search."],
+["What is SPICE?","Quick Sight's in-memory engine. Importing data into SPICE makes dashboards fast and reduces load on the source."],
+["When would you query Athena instead of Redshift?","For ad hoc questions on files in S3 that aren't loaded into the warehouse, paying only for data scanned."]],
+azure:[["What is a semantic model in Power BI?","The data model behind reports: tables, relationships, DAX measures and security. Many reports can share one model."],
+["What is DirectQuery vs. Import vs. Direct Lake?","Import copies data into Power BI (fast); DirectQuery queries the source live (fresh, slower); Direct Lake reads Delta tables in OneLake directly with import-like speed."],
+["What does CALCULATE do in DAX?","It evaluates an expression under a modified filter context, for example revenue for last year or for one region, regardless of the report's current filters."]]
+}});
+
+ROLE({id:"data-scientist",name:"Data Scientist",group:"Data & AI",color:"#10b981",
+summary:"Uses statistics and machine learning to explain what happened, predict what will happen, and test what would work better.",
+tasks:["Explore and clean data","Engineer features","Train and evaluate models","Run experiments and A/B tests","Explain results to the business"],
+skills:["Python (pandas, scikit-learn)","SQL","Statistics","Machine learning","Experiment design","Visualization","Time series forecasting"],
+svc:{
+gcp:[
+["analytics--bigquery","serverless-sql bigquery-ml ai-functions-and-vector-search","Build a churn baseline with BigQuery ML logistic regression before trying anything more complex."],
+["ai--colab-enterprise","managed-runtimes bigquery-integration gemini-code-help","Explore a BigQuery table in a notebook, plot distributions, and engineer features in pandas."],
+["ai--agent-platform-workbench","managed-jupyterlab gpu-support scheduled-executions","Train a gradient-boosted model on a GPU-backed notebook and schedule weekly retraining."],
+["ai--agent-platform-managed-training","custom-training-jobs hyperparameter-tuning automl","Run hyperparameter tuning across 50 trials, or try AutoML as a quick benchmark."],
+["ai--experiments-and-tensorboard","run-tracking","Log parameters and metrics for every training run and compare them side by side."],
+["ai--feature-store","bigquery-backed-features feature-sharing","Reuse a teammate's 'customer lifetime value' feature instead of recomputing it."],
+["ai--gemini-enterprise-agent-platform","generative-ai-apis","Use Gemini to classify free-text survey responses into topics."]],
+aws:[
+["ai--amazon-sagemaker-ai","studio-and-notebooks training-jobs jumpstart","Explore data in SageMaker Studio notebooks and launch a managed XGBoost training job."],
+["ai--amazon-sagemaker-unified-studio","unified-studio lakehouse","Combine SQL on the lakehouse with notebooks in one project."],
+["analytics--amazon-redshift","redshift-ml","Train a quick model with SQL using Redshift ML."],
+["analytics--amazon-athena","sql-on-s3 spark-notebooks","Pull feature data from S3 with SQL or interactive Spark."],
+["storage--amazon-s3","storage-classes","Store training datasets and model artifacts."],
+["ai--amazon-bedrock","model-choice","Use a foundation model to label text data at scale."]],
+azure:[
+["ai--azure-machine-learning","workspaces-and-notebooks automated-ml designer-and-pipelines model-registry-and-mlflow","Run notebooks on managed compute, benchmark with AutoML, and track experiments with MLflow."],
+["analytics--azure-databricks","notebooks-jobs-and-ml lakehouse-with-delta-lake","Engineer features with Spark on Delta tables and train models with MLflow tracking."],
+["analytics--microsoft-fabric","lakehouse-and-warehouse","Use Fabric notebooks and Data Science experiences on OneLake data."],
+["ai--azure-openai-in-foundry-models","chat-and-reasoning-models embeddings","Create embeddings of support tickets to cluster them by topic."],
+["analytics--power-bi","reports-and-dashboards","Share model results with business users as a report."]]
+},
+learn:[
+["Python for data","pandas, NumPy, plotting, and clean, reproducible notebooks."],
+["Statistics and probability","Distributions, hypothesis tests, confidence intervals, regression, Bayesian basics."],
+["Machine learning fundamentals","Train/validation/test splits, overfitting, metrics, tree models, regularization."],
+["SQL and the warehouse","Most real data lives in BigQuery, Redshift or Fabric; learn to pull it efficiently."],
+["Managed ML platforms","Notebooks, training jobs, experiment tracking and AutoML on one cloud."],
+["Experimentation","A/B test design, sample sizes, and common pitfalls like peeking."],
+["Communicating results","Explain models and uncertainty in business terms."]],
+train:[
+["Baseline first","Train a simple model (logistic regression) and record its metric before trying anything fancy."],
+["Compare in SQL vs. Python","Train the same churn model with BigQuery ML or Redshift ML and with scikit-learn, and compare."],
+["Track experiments","Log 10 runs with different parameters and pick the best using a validation set."],
+["Forecast something","Forecast daily sales for 30 days with a time series model and plot prediction intervals."],
+["Explain a model","Show feature importance or SHAP values and write what drives predictions."]],
+proj:[
+["Customer churn prediction","Beginner","Predict which customers will leave next month and explain why.",
+["Pull customer activity data with SQL.","Engineer features like recency, frequency and tenure.","Train a baseline and a tree-based model.","Evaluate with precision/recall and AUC.","Present the top drivers and a target list."],
+{gcp:["analytics--bigquery","ai--colab-enterprise"],aws:["analytics--amazon-athena","ai--amazon-sagemaker-ai"],azure:["analytics--microsoft-fabric","ai--azure-machine-learning"]}],
+["Demand forecasting","Intermediate","Forecast weekly product demand to reduce stockouts.",
+["Aggregate sales by product and week.","Add holiday and price features.","Train a forecasting model and backtest it.","Compare against a naive baseline.","Publish forecasts to a table for a dashboard."],
+{gcp:["analytics--bigquery","ai--agent-platform-managed-training"],aws:["ai--amazon-sagemaker-ai","storage--amazon-s3"],azure:["ai--azure-machine-learning","analytics--power-bi"]}],
+["Ticket topic discovery with embeddings","Intermediate","Group thousands of support tickets into topics without labels.",
+["Export ticket text.","Create embeddings with a managed model.","Cluster with k-means or HDBSCAN.","Name clusters with an LLM summary.","Track topic volume over time."],
+{gcp:["ai--gemini-enterprise-agent-platform","analytics--bigquery"],aws:["ai--amazon-bedrock","ai--amazon-sagemaker-ai"],azure:["ai--azure-openai-in-foundry-models","ai--azure-machine-learning"]}]
+],
+iq:[
+["How do you handle an imbalanced classification problem?","Use metrics like precision, recall, F1 or PR-AUC instead of accuracy; try class weights, resampling, or threshold tuning; and evaluate on a realistic validation set."],
+["What is overfitting and how do you prevent it?","The model learns noise in training data and performs worse on new data. Prevent it with more data, simpler models, regularization, cross-validation, early stopping and feature selection."],
+["Explain the bias-variance trade-off.","Simple models have high bias (underfit); complex models have high variance (overfit). The goal is the complexity that minimizes total error on unseen data."],
+["How would you design an A/B test?","Define one primary metric, choose a minimum detectable effect, compute sample size, randomize users, run for full business cycles, avoid peeking, and check guardrail metrics."],
+["Precision vs. recall?","Precision: of predicted positives, how many are correct. Recall: of actual positives, how many you caught. Fraud detection may favor recall; spam filtering may favor precision."],
+["What is data leakage?","When information unavailable at prediction time leaks into training, for example using a feature recorded after the outcome. It produces great validation scores and poor real results."],
+["How do you explain a model to non-technical stakeholders?","Lead with what it predicts and how accurate it is in business terms, show the top drivers, give examples, and state limitations clearly."],
+["What's the difference between a p-value and a confidence interval?","A p-value is the probability of data at least this extreme if there were no effect. A confidence interval gives a range of plausible effect sizes, which is usually more useful for decisions."]],
+iqc:{
+gcp:[["When would you use BigQuery ML vs. Agent Platform training?","BigQuery ML for fast SQL-based models on data already in BigQuery; Agent Platform (formerly Vertex AI) training for custom frameworks, deep learning, GPUs and full MLOps."],
+["What is Colab Enterprise?","Google Colab with enterprise security, managed runtimes and BigQuery integration inside Google Cloud."],
+["What happened to Vertex AI?","In April 2026 it became the Gemini Enterprise Agent Platform. APIs stayed compatible; features were renamed, for example Vertex AI Workbench became Agent Platform Workbench."]],
+aws:[["What is SageMaker JumpStart?","A hub of pretrained models and solution templates you can deploy or fine-tune with a few clicks."],
+["How do SageMaker training jobs work?","You point to data in S3, a container (built-in algorithm or your code) and instance types; SageMaker provisions compute, trains, saves the model to S3 and shuts down."],
+["SageMaker AI vs. unified SageMaker Studio?","SageMaker AI is the ML building and deployment service; the newer unified SageMaker brings data, analytics and AI together in one studio with a lakehouse."]],
+azure:[["What is Automated ML in Azure Machine Learning?","It tries many algorithms and settings automatically for classification, regression or forecasting and ranks them by your chosen metric."],
+["Azure Machine Learning vs. Azure Databricks for data science?","Azure ML is Microsoft's ML platform with AutoML, endpoints and MLOps; Databricks is a Spark lakehouse platform strong at large-scale feature engineering. Many teams use both with MLflow."],
+["What is MLflow used for?","Tracking experiments, packaging models, and managing a model registry. Both Azure ML and Databricks support it."]]
+}});

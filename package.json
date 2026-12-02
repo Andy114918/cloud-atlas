@@ -1,0 +1,15 @@
+{
+  "name": "cloud-atlas",
+  "version": "1.0.0",
+  "description": "Quick reference and learning maps for Google Cloud, AWS and Azure",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "SEE LICENSE IN about page (content CC BY-NC 4.0)",
+  "dependencies": {
+    "d3": "^7.9.2"
+  },
+  "private": true
+}

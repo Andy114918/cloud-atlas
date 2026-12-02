@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Atlas | Quick reference for Google Cloud, AWS and Azure</title>
+<meta name="description" content="Look up any Google Cloud, AWS or Azure service: what it does, its features, the equivalent on the other clouds, and which service to use for a task.">
+<style>
+/*SHARED_CSS*/
+main{max-width:1040px;margin:0 auto;padding:72px 24px 80px}
+h1{font:650 clamp(36px,6vw,64px)/1.03 var(--font-display);letter-spacing:-.03em;margin:0;max-width:14ch}
+.lede{font-size:18px;color:var(--ink-2);max-width:56ch;margin:20px 0 0}
+.maps{margin-top:56px;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:220px 1fr auto;gap:24px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--rule);text-decoration:none}
+a.row:hover{background:var(--surface)}
+.row h2{font:600 20px/1.2 var(--font-display);margin:0;display:flex;gap:10px;align-items:center}
+.row h2 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.row p{margin:0;color:var(--ink-2)}
+.row .st{font-size:13px;color:var(--ink-3);white-space:nowrap}
+a.row .st{color:var(--ink);font-weight:600}
+@media (max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+.how{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:h}
+.how a{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.how a:hover{border-color:var(--ink-3)}
+.how .k{font-size:13px;color:var(--ink-3)}
+.how h3{font:650 18px/1.25 var(--font-display);margin:4px 0 6px}
+.how p{margin:0;font-size:14px;color:var(--ink-2)}
+.hero{padding-top:8px}
+.qs{margin-top:26px;position:relative;max-width:760px}
+.qs input{width:100%;font:18px var(--font);padding:15px 18px 15px 48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.qs input:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 25%,transparent)}
+.qs svg{position:absolute;left:16px;top:17px;color:var(--ink-3)}
+.qs .res{margin-top:8px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:6px;max-height:60vh;overflow:auto}
+.qs .res:empty{display:none}
+.pop{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--ink-3)}
+.pop button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font:14px var(--font);cursor:pointer}
+.pop button:hover{border-color:var(--line)}
+.hh{font:650 20px/1.2 var(--font-display);margin:56px 0 0}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!--NAV-->
+<main>
+  <section class="hero">
+  <h1>Look up anything on the cloud.</h1>
+  <p class="lede">Search every Google Cloud, AWS and Azure service, feature and task. Each result tells you what it does and what it's called on the other clouds.</p>
+  <div class="qs" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="hq" type="search" placeholder="Try &quot;queue&quot;, &quot;BigQuery&quot;, &quot;store files&quot; or &quot;Kinesis&quot;" aria-label="Search Cloud Atlas" aria-controls="hres" autocomplete="off" autofocus>
+    <div class="res" id="hres" role="listbox" aria-label="Results"></div>
+  </div>
+  <div class="pop"><span>Popular:</span><button type="button">Run a container</button><button type="button">Data warehouse</button><button type="button">Message queues</button><button type="button">Secrets</button><button type="button">Kubernetes</button><button type="button">LLM</button></div>
+  <p class="pop" style="margin-top:8px">Or browse <a href="tasks.html">I need to…</a> for /*TASK_COUNT*/ common tasks.</p>
+  </section>
+  <h2 class="hh">Learn and explore</h2>
+  <div class="how" style="margin-top:14px" aria-label="How to use this site">
+    <a href="roles.html"><span class="k">Step 1: Understand</span><h3>Pick a role</h3><p>See what each cloud job does and why it matters, with a simple picture of the work. Start with Beginner if you're new.</p></a>
+    <a href="gcp.html"><span class="k">Step 2: Explore</span><h3>Open a cloud map</h3><p>Browse every service by category. Click a service, then a feature, to learn what it does and when to use it.</p></a>
+    <a href="compare.html"><span class="k">Step 3: Compare</span><h3>See the clouds side by side</h3><p>Find the equivalent service on each cloud and the differences that matter.</p></a>
+  </div>
+  <h2 class="hh">Everything on the site</h2>
+  <div class="maps" style="margin-top:14px">
+    <a class="row" href="gcp.html"><h2><i style="background:#3b82f6"></i>Google Cloud</h2><p>/*GCP_COUNTS*/</p><span class="st">Open map</span></a>
+    <a class="row" href="aws.html"><h2><i style="background:#f59e0b"></i>AWS</h2><p>/*AWS_COUNTS*/</p><span class="st">Open map</span></a>
+    <a class="row" href="azure.html"><h2><i style="background:#0ea5e9"></i>Azure</h2><p>/*AZURE_COUNTS*/</p><span class="st">Open map</span></a>
+    <a class="row" href="compare.html"><h2><i style="background:#64748b"></i>Compare</h2><p>/*CMP_COUNTS*/</p><span class="st">Open comparison</span></a>
+    <a class="row" href="roles.html"><h2><i style="background:#8b5cf6"></i>Roles</h2><p>/*ROLE_COUNTS*/</p><span class="st">Pick a role</span></a>
+    <a class="row" href="tasks.html"><h2><i style="background:#10b981"></i>I need to…</h2><p>/*TASK_ROW*/</p><span class="st">Find a service</span></a>
+  </div>
+</main>
+<script>
+window.addEventListener("DOMContentLoaded",function(){
+  var q=document.getElementById("hq"),res=document.getElementById("hres"),t;
+  function go(){clearTimeout(t);t=setTimeout(function(){window.ATLAS_RENDER(res,q.value,"")},80)}
+  q.addEventListener("input",go);window.ATLAS_KEYS(q,res);
+  document.querySelectorAll(".pop button").forEach(function(b){b.addEventListener("click",function(){q.value=b.textContent;go();q.focus()})});
+});
+</script>
+</body>
+</html>
