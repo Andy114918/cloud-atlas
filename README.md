@@ -2,13 +2,28 @@
 
 A free quick reference and learning map for Google Cloud, AWS and Azure. Search any service, feature or task (Ctrl+K), see what it does and what it's called on the other clouds, browse each cloud as a mind map, and learn by role with worked projects.
 
-Live site: https://andy114918.github.io/cloud-atlas/
+**[Open the live site →](https://andy114918.github.io/cloud-atlas/)**
+
+![Demo: searching for "data warehouse", comparing the three clouds, and browsing the Google Cloud map](docs/demo.gif)
+
+**643** services · **141** side-by-side comparisons · **119** everyday tasks · **17** role pages
 
 Cloud Atlas is an independent project and is not affiliated with Google, Amazon Web Services or Microsoft.
 
-## Open it locally
+## Quickstart: 5 minutes
 
-Run `npm install` and `node build.js`, then open `site/index.html` in a browser. Everything works offline.
+Nothing to install if you use the [live site](https://andy114918.github.io/cloud-atlas/). To run it offline, with Node.js and Git installed:
+
+```bash
+git clone https://github.com/Andy114918/cloud-atlas.git
+cd cloud-atlas
+npm install
+node build.js
+```
+
+Then open `site/index.html` in a browser.
+
+## What gets built
 
 - `site/index.html`: search-first home page.
 - `site/<cloud>/<service>.html`: one quick-reference page per service (643).
